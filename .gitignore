@@ -1,6 +1,21 @@
-.ipynb_checkpoints/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+
+# Editors and operating systems
 .DS_Store
+.vscode/
+.idea/
+
+# Generated analysis outputs (keep raw inputs in data/)
+outputs/
+figures/
