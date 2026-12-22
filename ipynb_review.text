@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+
+\title{The Flying Geese Sequence in East Asian Manufacturing:\\
+Imports, Production Upgrading and Export Sophistication}
+\author{[Author Name]\\[2pt] [Affiliation]}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+%==============================================================
+\section{Introduction}
+%==============================================================
+
+The Flying Geese paradigm, first formulated by Akamatsu and later extended by Kojima, describes industrial development in latecomer economies as a sequence in which a country first imports goods and technology, then develops domestic production of those goods, and finally moves into the export of more sophisticated products. Applied to the postwar East Asian experience, the model predicts that followers replicate the production structure of leaders with a lag, and that the leaders' higher-technology exports act as the frontier that followers eventually reach.
+
+This study tests a simplified version of that sequence, denoted $M \rightarrow P \rightarrow X$, where $M$ is an import indicator, $P$ is the share of medium- and high-technology activity in manufacturing production, and $X$ is the share of medium- and high-technology goods in manufactured exports. The analysis combines structural break detection, integration and cross-sectional dependence diagnostics, mean-group estimation with common correlated effects, country-level Granger tests and pooled and country-specific autoregressive distributed lag (ARDL) models. The aim is to establish whether the data display the ordering the theory predicts, and where they do not, to document how the evidence differs across countries.
+
+%==============================================================
+\section{Theoretical Framework}
+%==============================================================
+
+The three stages are defined as follows. Imports of goods and services (\% of GDP) serve as a proxy for the inflow of foreign inputs, capital goods and technology, and stand in for stage $M$. Medium- and high-technology manufacturing value added (\% of manufacturing value added) measures the depth of technology-intensive production and stands in for stage $P$. Medium- and high-technology exports (\% of manufactured exports) measure export sophistication and stand in for stage $X$. Total exports of goods and services (\% of GDP) serve as a robustness measure of export openness.
+
+Under the hypothesised sequence, lagged imports should predict subsequent production upgrading, and lagged production upgrading should predict subsequent export sophistication. Because the three stages are linked in a chain, the empirical strategy tests each link separately and then assesses whether the links are jointly consistent with the ordering.
+
+%==============================================================
+\section{Data}
+%==============================================================
+
+The data are drawn from the World Development Indicators and related national accounts and trade series, compiled in a single country-year panel of 764 observations and 114 variables covering 1948 to 2025 for ten economies: Bangladesh, China, Hong Kong, Indonesia, Japan, Malaysia, Singapore, South Korea, Thailand and Vietnam. Variables that are not used in the analysis are dropped at the start of the notebook. Three derived variables are constructed: the net lending balance as a share of GDP, government expenditure as a share of GDP, and a normalised trade balance defined as
+\begin{equation}
+\text{TB}_{i,t} = \frac{\text{Exports}_{i,t} - \text{Imports}_{i,t}}{\text{Exports}_{i,t} + \text{Imports}_{i,t}},
+\end{equation}
+where exports and imports are measured as shares of GDP.
+
+Coverage differs across variables and countries. Several indicators, notably the labour force participation rate, inflation and tertiary enrolment, have substantial missingness in the early part of the sample. The main model window is 2000 to 2025, and missing observations are not imputed. Where a model uses lagged variables, the lag is defined on the calendar year, so missing years are not compressed into adjacent observations.
+
+%==============================================================
+\section{Methodology}
+%==============================================================
+
+\subsection{Structural Break Detection}
+
+For each country and each equation, a Chow test is applied to every candidate break year that leaves at least five observations on each side of the split. The null hypothesis is that the regression coefficients, including the intercept, are the same in both subsamples:
+\begin{align*}
+H_0 &: \beta_1 = \beta_2 \quad \text{(no structural break)},\\
+H_1 &: \beta_1 \neq \beta_2 \quad \text{(structural break)}.
+\end{align*}
+The break year reported for each country is the candidate with the largest F statistic. Because the break year is searched rather than pre-specified, the nominal p-values overstate significance. The Quandt--Andrews critical values are substantially larger than the standard $F$ critical values, so the results are treated as a screening device rather than final inference.
+
+\subsection{Unit Root and Stationarity Tests}
+
+Stationarity is assessed with the Augmented Dickey--Fuller (ADF) test and the Kwiatkowski--Phillips--Schmidt--Shin (KPSS) test. For the ADF test, the null hypothesis is that the series has a unit root, and rejection indicates stationarity. For the KPSS test, the null hypothesis is level stationarity, and rejection indicates non-stationarity. The two tests are read jointly. Agreement between them gives a clear conclusion, while disagreement suggests trend-stationarity, a structural break, or low power in short samples. Panel-level screening uses the Pesaran cross-sectional dependence (CD) statistic, computed from pairwise correlations of demeaned series over a common balanced window.
+
+\subsection{Lag Selection}
+
+Lag orders of one and two are compared using the Akaike and Bayesian information criteria. The information criteria are computed for each stage equation estimated with country fixed effects. Because the criteria are only comparable when the estimation sample is held fixed, the comparison is restricted to a common set of countries and observations.
+
+\subsection{Endogeneity and Dynamic Panel Diagnostics}
+
+The Hausman test compares fixed-effects and random-effects estimators under the null that the unit effects are uncorrelated with the regressors. Rejection indicates that fixed effects are preferred. Where a regression includes lagged dependent variables, the bias of the within estimator in short panels is of order $1/T$, and this is noted as a limitation of the pooled specifications.
+
+\subsection{Cross-Sectional Dependence and Mean-Group Estimation}
+
+Because the countries share common global shocks, the stage equations are estimated in first differences with a common-correlated-effects augmentation. For each country $i$, the stage equation takes the form
+\begin{equation}
+\Delta y_{i,t} = \alpha_i + \sum_{\ell=1}^{p} \gamma_{i,\ell}' \Delta z_{i,t-\ell} + \sum_{\ell=1}^{p} \delta_{i,\ell}' \overline{\Delta z}_{t-\ell} + \varepsilon_{i,t},
+\end{equation}
+where $z$ collects the dependent variable and regressors, and $\overline{\Delta z}_t$ denotes the cross-country mean of their first differences. The mean-group coefficient for each term is the unweighted average of the country-specific estimates, and its standard error is computed from the dispersion across countries.
+
+\subsection{Granger Predictive Tests}
+
+For each country, bivariate Granger tests are run in both directions for the pairs $M$--$P$, $P$--$X$ and $M$--$X$, using first differences with one and two lags. The null hypothesis is that lags of the proposed cause do not improve prediction of the effect, conditional on lags of the effect. These tests do not control for the other stage variables and are therefore supplementary.
+
+\subsection{Panel and Country-Specific ARDL Models}
+
+A pooled ARDL(1,1) specification with country fixed effects is estimated for each stage equation, with standard errors clustered by country:
+\begin{equation}
+y_{i,t} = \alpha_i + \phi\, y_{i,t-1} + \sum_{j} \left( \beta_{j}\, x_{j,i,t} + \theta_{j}\, x_{j,i,t-1} \right) + \varepsilon_{i,t}.
+\end{equation}
+Country-specific ARDL(1,1) models are estimated separately for each country and stage, with the same regressors and without fixed effects. For each explanatory variable, the one-year lag is tested for significance within its equation. These estimates describe conditional dynamic associations and do not, on their own, establish long-run relationships.
+
+%==============================================================
+\section{Results}
+%==============================================================
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:eda} reports summary statistics for the main indicators for Bangladesh and Vietnam over the full available sample. The two economies differ sharply in the level of export openness and in the share of technology-intensive production and exports. Bangladesh's medium- and high-technology exports average 3.1\% of manufactured exports, compared with 32.7\% for Vietnam. Vietnam's manufacturing value added averages 21.4\% of GDP, compared with 13.4\% for Bangladesh. The coefficient of variation for Bangladesh's FDI inflows exceeds 120\%, reflecting a series that is near zero for much of the sample.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics for selected indicators, Bangladesh and Vietnam}
+\label{tab:eda}
+\begin{tabular}{llrrrr}
+\toprule
+Country & Indicator & $N$ & Mean & SD & CV (\%) \\
+\midrule
+Bangladesh & Manufacturing value added (\% of GDP) & 66 & 13.40 & 5.09 & 38.0 \\
+Bangladesh & Total exports (\% of GDP) & 66 & 10.22 & 4.41 & 43.2 \\
+Bangladesh & Imports (\% of GDP) & 66 & 16.09 & 4.59 & 28.5 \\
+Bangladesh & Medium/high-tech manufacturing VA (\%) & 35 & 15.00 & 6.21 & 41.4 \\
+Bangladesh & Medium/high-tech exports (\%) & 35 & 3.12 & 1.12 & 35.8 \\
+Bangladesh & FDI net inflows (\% of GDP) & 54 & 0.39 & 0.48 & 121.2 \\
+\midrule
+Vietnam & Manufacturing value added (\% of GDP) & 21 & 21.42 & 2.49 & 11.6 \\
+Vietnam & Total exports (\% of GDP) & 40 & 57.30 & 24.78 & 43.3 \\
+Vietnam & Imports (\% of GDP) & 40 & 60.95 & 20.66 & 33.9 \\
+Vietnam & Medium/high-tech manufacturing VA (\%) & 35 & 27.24 & 8.02 & 29.4 \\
+Vietnam & Medium/high-tech exports (\%) & 35 & 32.71 & 16.79 & 51.3 \\
+Vietnam & FDI net inflows (\% of GDP) & 41 & 4.70 & 2.66 & 56.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trajectories of the Stage Variables}
+
+Figure~\ref{fig:traj_mp} compares the manufacturing value added trajectories of Bangladesh and Vietnam alongside the share of medium- and high-technology manufacturing value added. The two economies follow similar paths in manufacturing value added over 2005 to 2022, but only Vietnam shows a sustained increase in the technology content of its manufacturing output.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graph/trajectory_Manufacturing_value_added_pct_of_GDP_vs_Medium_and_high_tech_manufacturing_value_2005-2022_Bangladesh_Vietnam.png}
+\caption{Manufacturing value added and medium/high-tech manufacturing value added, Bangladesh and Vietnam, 2005--2022.}
+\label{fig:traj_mp}
+\end{figure}
+
+Figure~\ref{fig:traj_xm} compares the export openness of the two economies with the share of technology-intensive manufactured exports. The gap between the two countries is largest in the technology share of exports. Vietnam's exports rise both as a share of GDP and in technology content, whereas Bangladesh's technology share remains low throughout.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graph/trajectory_Exports_of_goods_and_services_pct_of_GDP_vs_Medium_and_high_tech_exports_pct_manufac_2000-2022_Bangladesh_Vietnam.png}
+\caption{Exports of goods and services (\% of GDP) and medium/high-tech exports (\% of manufactured exports), Bangladesh and Vietnam, 2000--2022.}
+\label{fig:traj_xm}
+\end{figure}
+
+Figure~\ref{fig:traj_mx} plots the medium- and high-technology manufacturing share against imports, which is the link the first stage of the hypothesised sequence predicts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graph/trajectory_Medium_and_high_tech_manufacturing_value_vs_Imports_of_goods_and_services_pct_of_GDP_2000-2025_Bangladesh_Vietnam.png}
+\caption{Medium/high-tech manufacturing value added and imports of goods and services (\% of GDP), Bangladesh and Vietnam, 2000--2025.}
+\label{fig:traj_mx}
+\end{figure}
+
+\subsection{Structural Breaks}
+
+Table~\ref{tab:chow_imp} reports the Chow break dates for imports, and Table~\ref{tab:chow_mfg} those for manufacturing value added. A statistically significant break at the 5\% level is detected for imports in all ten countries, with break years ranging from 1967 in Indonesia to 2021 in South Korea and Vietnam. For manufacturing value added, nine of ten countries show a break, and South Korea does not reach significance (p = 0.053). The detected break years cluster around the late 1990s and 2000s for several economies, consistent with the timing of regional financial and trade integration. Given the searched-break problem noted above, these dates should be read as locating candidate turning points rather than as precisely identified events.
+
+\begin{table}[H]
+\centering
+\caption{Chow test: best break year for imports of goods and services (\% of GDP)}
+\label{tab:chow_imp}
+\begin{tabular}{lrrl}
+\toprule
+Country & Break year & $p$-value & Decision \\
+\midrule
+Bangladesh & 1978 & 0.0004 & Break detected \\
+China & 2007 & 0.0209 & Break detected \\
+Hong Kong & 2015 & 0.0002 & Break detected \\
+Indonesia & 1967 & 0.0005 & Break detected \\
+Japan & 2010 & 0.0260 & Break detected \\
+Malaysia & 2001 & 0.0187 & Break detected \\
+Singapore & 1976 & 0.0164 & Break detected \\
+South Korea & 2021 & 0.0156 & Break detected \\
+Thailand & 2000 & 0.0004 & Break detected \\
+Vietnam & 2021 & 0.0452 & Break detected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Chow test: best break year for manufacturing value added (\% of GDP)}
+\label{tab:chow_mfg}
+\begin{tabular}{lrrl}
+\toprule
+Country & Break year & $p$-value & Decision \\
+\midrule
+Bangladesh & 1974 & 0.0008 & Break detected \\
+China & 2012 & 0.0391 & Break detected \\
+Hong Kong & 2007 & 0.0084 & Break detected \\
+Indonesia & 2010 & 0.0185 & Break detected \\
+Japan & 2009 & 0.0002 & Break detected \\
+Malaysia & 2005 & 0.0001 & Break detected \\
+Singapore & 2007 & 0.0007 & Break detected \\
+South Korea & 1966 & 0.0528 & No significant break \\
+Thailand & 2011 & 0.0046 & Break detected \\
+Vietnam & 2011 & 0.0019 & Break detected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:chow_imp} shows the Chow F statistic across candidate break years for imports, and Figure~\ref{fig:chow_mfg} shows the same for manufacturing value added.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graph/chow_break_Imports_of_goods_and_1948-2025.png}
+\caption{Chow F statistic by candidate break year, imports of goods and services (\% of GDP), by country.}
+\label{fig:chow_imp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graph/chow_break_Manufacturing_value_added_of_1948-2025.png}
+\caption{Chow F statistic by candidate break year, manufacturing value added (\% of GDP), by country.}
+\label{fig:chow_mfg}
+\end{figure}
+
+\subsection{Stationarity and Cross-Sectional Dependence}
+
+Table~\ref{tab:cd} reports the Pesaran CD statistics for the variables in the stage equations, computed on levels over the common window. Cross-sectional dependence is strong and statistically significant for imports, exports, inflation, manufacturing value added and tertiary enrolment, which indicates that shocks are shared across the ten economies. It is not detected for FDI inflows, and it is borderline for the two technology variables. The presence of common shocks justifies the use of cross-sectional averages in the mean-group specification.
+
+\begin{table}[H]
+\centering
+\caption{Pesaran cross-sectional dependence statistics (levels, ten countries)}
+\label{tab:cd}
+\begin{tabular}{lrrr}
+\toprule
+Variable & CD statistic & $p$-value & Common years \\
+\midrule
+Exports of goods and services (\% of GDP) & 4.38 & $<0.001$ & 25 \\
+FDI net inflows (\% of GDP) & 0.69 & 0.493 & 26 \\
+Imports of goods and services (\% of GDP) & 5.78 & $<0.001$ & 25 \\
+Inflation, consumer prices (annual \%) & 11.92 & $<0.001$ & 26 \\
+Manufacturing value added (\% of GDP) & 3.33 & 0.001 & 20 \\
+Medium/high-tech exports (\% of manufactured exports) & 1.63 & 0.103 & 25 \\
+Medium/high-tech manufacturing VA (\%) & $-1.86$ & 0.063 & 25 \\
+Tertiary school enrolment (\% gross) & 3.45 & 0.001 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unit root tests on the Bangladesh and Vietnam series give mixed results. Bangladesh's total exports and manufacturing value added are non-stationary in levels by both tests, and are stationary in first differences. For Vietnam, the sample is short after lagging (21 to 40 observations for most series), so ADF and KPSS results are often inconclusive. The KPSS p-value for Bangladesh's manufacturing series sits at the table boundary of 0.01. Taken together, the pattern is consistent with the stage variables being integrated of order one, though not uniformly so. The estimation strategy therefore works in first differences for the mean-group analysis and treats the level-based ARDL results with caution.
+
+\subsection{Lag Selection}
+
+Table~\ref{tab:lags} reports the information criteria for the two lag orders in each stage. For the imports equation, the BIC favours one lag (1233.0 against 1311.6). For the technology manufacturing equation, the two lag orders are nearly tied on BIC (549.5 for one lag and 549.3 for two), and the two-lag specification is selected on a sample of seven countries. For the technology exports equation, the BIC favours one lag (774.8 against 882.2). The selection in the second stage is therefore not robust, and the chosen lag should be treated as provisional.
+
+\begin{table}[H]
+\centering
+\caption{Information criteria for lag orders in the first-difference mean-group stage equations}
+\label{tab:lags}
+\begin{tabular}{llrrrr}
+\toprule
+Stage & Lag order & Countries & Observations & AIC & BIC \\
+\midrule
+M (imports) & 1 & 10 & 230 & 923.59 & 1233.02 \\
+M (imports) & 2 & 10 & 220 & 870.41 & 1311.58 \\
+P (tech. manufacturing) & 1 & 8 & 173 & 322.42 & 549.46 \\
+P (tech. manufacturing) & 2 & 7 & 148 & 276.54 & 549.29 \\
+X (tech. exports) & 1 & 10 & 230 & 465.34 & 774.77 \\
+X (tech. exports) & 2 & 10 & 220 & 441.01 & 882.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mean-Group Estimates}
+
+The common-correlated-effects mean-group estimates for the key linkage terms are reported in Table~\ref{tab:mg}. None of the mean-group coefficients on the lagged stage variables is significant at the 5\% level. For the production equation, the lagged first difference of imports has a mean-group coefficient of $-0.19$ with a p-value of 0.12, and for the export equation the lagged first difference of technology manufacturing has a coefficient of $-0.05$ with a p-value of 0.68. The cross-sectional mean terms are generally imprecise, reflecting the small number of countries and the limited number of common years.
+
+\begin{table}[H]
+\centering
+\caption{Selected CCE mean-group coefficients on lagged first differences}
+\label{tab:mg}
+\begin{tabular}{llrrr}
+\toprule
+Stage & Term & Coefficient & SE & $p$-value \\
+\midrule
+P (tech. manufacturing) & $\Delta$ Imports, lag 1 & $-0.187$ & 0.102 & 0.117 \\
+P (tech. manufacturing) & $\Delta$ Tech. manufacturing, lag 1 & $-0.141$ & 0.084 & 0.146 \\
+X (tech. exports) & $\Delta$ Tech. manufacturing, lag 1 & $-0.051$ & 0.119 & 0.678 \\
+X (tech. exports) & $\Delta$ Tech. exports, lag 1 & $0.042$ & 0.127 & 0.747 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Granger Predictive Tests}
+
+Of the 24 bivariate Granger tests, five reject the null of no predictive content at the 5\% level. Table~\ref{tab:granger} lists the significant results. For Bangladesh, technology manufacturing predicts imports at lag one, and imports predict technology exports at lag one. For Vietnam, lagged technology exports predict technology manufacturing at both one and two lags. The Vietnamese result runs opposite to the hypothesised $P \rightarrow X$ ordering, indicating that export sophistication may have driven production upgrading in that case. The tests are not corrected for multiple comparisons, and with only 22 to 24 observations per test, the evidence should be regarded as suggestive.
+
+\begin{table}[H]
+\centering
+\caption{Significant bivariate Granger tests (first differences)}
+\label{tab:granger}
+\begin{tabular}{llrrrr}
+\toprule
+Country & Direction & Lag & $N$ & $F$ & $p$-value \\
+\midrule
+Bangladesh & Tech. manufacturing $\rightarrow$ Imports & 1 & 24 & 5.93 & 0.024 \\
+Bangladesh & Imports $\rightarrow$ Tech. exports & 1 & 23 & 4.92 & 0.038 \\
+Vietnam & Tech. exports $\rightarrow$ Tech. manufacturing & 1 & 23 & 6.92 & 0.016 \\
+Vietnam & Tech. exports $\rightarrow$ Tech. manufacturing & 2 & 22 & 6.22 & 0.009 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Panel and Country-Specific ARDL Results}
+
+The pooled ARDL(1,1) estimates for the three stages are summarised in Table~\ref{tab:ardl}. In the production equation, the contemporaneous share of imports has a positive but insignificant coefficient (0.039, p = 0.090), while its one-year lag is negative and significant (-0.047, p = 0.009). In the export equation, contemporaneous technology manufacturing has a positive coefficient of 0.326 (p = 0.043), which is consistent with production upgrading being associated with export sophistication in the same year. The lagged dependent variable is large and highly significant in every equation, and the within-model $R^2$ values are above 0.98. Such high values are expected when the dependent variable is close to a unit root, and they do not indicate that the stage relationships are strong. The results are therefore reported as conditional associations only.
+
+\begin{table}[H]
+\centering
+\caption{Pooled ARDL(1,1) with country fixed effects, selected coefficients}
+\label{tab:ardl}
+\begin{tabular}{llrrrr}
+\toprule
+Stage & Term & Coefficient & Std. error & $p$-value & $N$ \\
+\midrule
+P (tech. manufacturing) & Dependent, lag 1 & 0.882 & 0.055 & $<0.001$ & 199 \\
+P (tech. manufacturing) & Imports, current & 0.039 & 0.023 & 0.090 & 199 \\
+P (tech. manufacturing) & Imports, lag 1 & $-0.047$ & 0.018 & 0.009 & 199 \\
+P (tech. manufacturing) & FDI inflows, current & 0.064 & 0.027 & 0.017 & 199 \\
+X (tech. exports) & Dependent, lag 1 & 0.907 & 0.064 & $<0.001$ & 240 \\
+X (tech. exports) & Tech. manufacturing, current & 0.326 & 0.161 & 0.043 & 240 \\
+X (tech. exports) & Tech. manufacturing, lag 1 & $-0.283$ & 0.173 & 0.102 & 240 \\
+X (tech. exports) & Total exports, current & $-0.112$ & 0.043 & 0.010 & 240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Country-specific ARDL(1,1) models were estimated for each of the ten economies and three stages. Their coefficients are reported in the accompanying notebook output. Because each country has between 21 and 25 usable observations, the individual coefficient estimates are imprecise, and the country-level results are used mainly to check whether the pooled pattern is driven by a small number of economies.
+
+%==============================================================
+\section{Discussion}
+%==============================================================
+
+The evidence provides only partial support for the sequential $M \rightarrow P \rightarrow X$ ordering. The first link, from imports to production upgrading, is not supported by the pooled estimates: the contemporaneous association is weakly positive, but the lagged association is negative and significant, which runs against the hypothesis. The second link, from production upgrading to export sophistication, receives somewhat stronger support in the same-year coefficient, and the mean-group estimates are not significant. The Granger evidence is mixed. Bangladesh shows some predictive content running from production to imports and from imports to exports, while Vietnam shows the reverse ordering, with export sophistication predicting production upgrading.
+
+These findings are consistent with the descriptive picture. Vietnam's technology share of manufacturing and exports rose sharply over the sample, and the export-led pattern in its Granger results suggests that the sequence may not have been uniform across the region. Bangladesh's technology share of exports remains low, and the structural break analysis places several of its turning points in the 1970s, before the period in which the other economies show their clearest changes. The contrast between the two countries is informative, but two economies cannot establish a regional pattern, and the claim that one country is a follower in the Flying Geese sense requires the panel evidence to be taken seriously.
+
+%==============================================================
+\section{Limitations}
+%==============================================================
+
+Several limitations constrain the interpretation of the results. First, the imports variable is an aggregate proxy for inputs, capital goods and technology, and does not isolate the components most relevant to the theory. Second, the structural break dates are obtained by searching over candidate years, so the nominal significance levels overstate the evidence. Third, the stage variables are integrated of order one or of mixed order, and the level-based ARDL models may suffer from spurious regression. Fourth, the cross-sectional averages in the mean-group estimator are constructed over the full panel and do not follow the standard common correlated effects construction, so the augmentation may not fully remove common shocks. Fifth, the lag selection compares information criteria across samples of different size, which is not valid. Sixth, the Granger tests are bivariate and uncorrected for multiple testing. Finally, the sample sizes for several countries and variables are small, particularly for the technology measures, which are available for about 35 years in most cases and for only 21 years in Vietnam's manufacturing series.
+
+%==============================================================
+\section{Conclusion}
+%==============================================================
+
+This study examined whether the East Asian experience displays the sequential ordering predicted by the Flying Geese hypothesis, in which imports precede production upgrading and production upgrading precedes export sophistication. The evidence does not support a uniform sequence across the ten economies. The import-to-production link is negative in lagged form, the production-to-export link is positive in the contemporaneous pooled estimate, and the Granger results point in different directions for Bangladesh and Vietnam. The most robust finding is that the countries differ substantially in the timing and content of their structural change. Future work should use a longer and more balanced sample, a more disaggregated import measure, a properly specified CCE estimator with leave-one-out cross-sectional averages, and tests that take account of the unit-root and break structure in the data.
+
+\end{document}
