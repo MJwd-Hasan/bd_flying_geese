@@ -19,3 +19,10 @@ venv/
 # Generated analysis outputs (keep raw inputs in data/)
 outputs/
 figures/
+
+# Generated EDA exports
+data/wdi_panel.csv
+data/eda_wdi_panel.csv
+data/eda_missingness_mpx.csv
+data/eda_mpx_tech_descriptives.csv
+data/eda_supporting_descriptives.csv
