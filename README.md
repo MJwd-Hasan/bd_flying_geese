@@ -37,7 +37,7 @@ The analysis notebook reshapes the WDI long-format extract into a country–year
 
 ## Important data-availability limitation
 
-The current committed WDI extract does **not** include all requested indicator codes. In particular, the merchandise import value (`TM.VAL.MRCH.CD.WT`), merchandise export value (`TX.VAL.MRCH.CD.WT`), GDP in current US dollars (`NY.GDP.MKTP.CD`) and real effective exchange rate (`PX.REX.REER`) series are absent from the extract.
+The current committed WDI extract does **not** include all requested indicator codes. In particular, the merchandise import value (`TM.VAL.MRCH.CD.WT`), merchandise export value (`TX.VAL.MRCH.CD.WT`) and GDP in current US dollars (`NY.GDP.MKTP.CD`) series are absent from the extract.
 
 Consequently, merchandise imports and exports as a percentage of GDP cannot yet be calculated from this file. The notebooks explicitly audit missing indicators and do not substitute total goods-and-services trade shares for merchandise trade shares. Add the missing WDI series to `data/WDI.csv` before interpreting M and X results.
 
